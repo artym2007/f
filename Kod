@@ -1,0 +1,102 @@
+import tkinter as tk
+from math import sqrt
+from tkinter import messagebox
+
+# Цветовая схема
+BG_COLOR = "#149335"
+BUTTON_COLOR = "#4A90E2"
+TEXT_COLOR = "#FFFFFF"
+ENTRY_COLOR = "#3C3C3C"
+HIGHLIGHT_COLOR = "#6A9F95"
+
+def solve_quadratic():
+    try:
+        a = float(entry_a.get())
+        b = float(entry_b.get())
+        c = float(entry_c.get())
+
+        if a == 0:
+            messagebox.showerror("Ошибка", "Коэффициент 'a' не может быть равен нулю.")
+            return
+
+        D = (b**2) - (4*a*c)
+
+        if D > 0:
+            x1 = (-b + sqrt(D)) / (2*a)
+            x2 = (-b - sqrt(D)) / (2*a)
+            result_text.set(f"Дискриминант: {D:.2f}\nДва корня:\nx₁ = {x1:.2f}\nx₂ = {x2:.2f}")
+        elif D == 0:
+            x = -b / (2*a)
+            result_text.set(f"Дискриминант: {D:.2f}\nОдин корень:\nx = {x:.2f}")
+        else:
+            result_text.set(f"Дискриминант: {D:.2f}\nКорней нет")
+    except ValueError:
+        messagebox.showerror("Ошибка", "Пожалуйста, введите корректные числа.")
+
+# Создаем главное окно
+root = tk.Tk()
+root.title("🧮 Калькулятор квадратных уравнений")
+root.geometry("600x400")
+root.resizable(False, False)
+root.configure(bg=BG_COLOR)
+
+# Заголовок
+title_label = tk.Label(
+    root,
+    text="Квадратное уравнение: ax² + bx + c = 0",
+    font=("Segoe UI", 16, "bold"),
+    bg=BG_COLOR,
+    fg=TEXT_COLOR
+)
+title_label.pack(pady=15)
+
+# Обертка для ввода с рамкой
+frame = tk.Frame(root, bg=HIGHLIGHT_COLOR, bd=2, relief="ridge")
+frame.pack(padx=20, pady=10, fill="x")
+
+# Ввод a
+label_a = tk.Label(frame, text="a:", font=("Segoe UI", 12), bg=HIGHLIGHT_COLOR, fg=TEXT_COLOR)
+label_a.grid(row=0, column=0, padx=10, pady=10, sticky="w")
+entry_a = tk.Entry(frame, bg=ENTRY_COLOR, fg=TEXT_COLOR, font=("Segoe UI", 12), width=10, relief="flat")
+entry_a.grid(row=0, column=1, padx=10, pady=10)
+
+# Ввод b
+label_b = tk.Label(frame, text="b:", font=("Segoe UI", 12), bg=HIGHLIGHT_COLOR, fg=TEXT_COLOR)
+label_b.grid(row=1, column=0, padx=10, pady=10, sticky="w")
+entry_b = tk.Entry(frame, bg=ENTRY_COLOR, fg=TEXT_COLOR, font=("Segoe UI", 12), width=10, relief="flat")
+entry_b.grid(row=1, column=1, padx=10, pady=10)
+
+# Ввод c
+label_c = tk.Label(frame, text="c:", font=("Segoe UI", 12), bg=HIGHLIGHT_COLOR, fg=TEXT_COLOR)
+label_c.grid(row=2, column=0, padx=10, pady=10, sticky="w")
+entry_c = tk.Entry(frame, bg=ENTRY_COLOR, fg=TEXT_COLOR, font=("Segoe UI", 12), width=10, relief="flat")
+entry_c.grid(row=2, column=1, padx=10, pady=10)
+
+# Кнопка решения
+solve_button = tk.Button(
+    root,
+    text="🔍 Решить",
+    font=("Segoe UI", 14, "bold"),
+    bg=BUTTON_COLOR,
+    fg=TEXT_COLOR,
+    activebackground="#357ABD",
+    relief="raised",
+    padx=20,
+    pady=10,
+    command=solve_quadratic
+)
+solve_button.pack(pady=20)
+
+# Результат
+result_text = tk.StringVar()
+result_label = tk.Label(
+    root,
+    textvariable=result_text,
+    font=("Segoe UI", 14),
+    bg=BG_COLOR,
+    fg=TEXT_COLOR,
+    justify="left"
+)
+result_label.pack(pady=10)
+
+root.mainloop()
